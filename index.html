@@ -1,0 +1,1761 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detektif Masalah Pembelajaran</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fb;
+    color: #263648;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #315c9b, #5c8fd8);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.header .label {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.header h1 {
+    margin: 12px 0 5px;
+    font-size: 32px;
+}
+
+.header p {
+    margin: 0;
+    font-size: 17px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
+
+.card h2 {
+    color: #315c9b;
+    margin-top: 0;
+}
+
+/* INPUT */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c7d1dd;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* INFORMASI */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-box {
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.process-info {
+    background: #eef5ff;
+    border: 2px solid #8db5ed;
+}
+
+.result-info {
+    background: #effaf1;
+    border: 2px solid #91d39b;
+}
+
+/* DROP ZONE */
+.drop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.drop-zone {
+    min-height: 300px;
+    border: 3px dashed #9eafc3;
+    border-radius: 18px;
+    padding: 18px;
+    background: #fafcff;
+    transition: .2s;
+}
+
+.drop-zone.dragover {
+    background: #eaf3ff;
+    border-color: #315c9b;
+}
+
+.drop-zone h3 {
+    text-align: center;
+}
+
+/* KARTU */
+.case-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.case-card {
+    background: white;
+    border: 1px solid #ccd6e2;
+    border-radius: 14px;
+    padding: 16px;
+    cursor: grab;
+    box-shadow: 0 3px 8px rgba(0,0,0,.08);
+    transition: .2s;
+}
+
+.case-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+
+.case-title {
+    font-weight: bold;
+    color: #315c9b;
+    margin-bottom: 7px;
+}
+
+/* BUTTON */
+button {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 6px 4px;
+}
+
+.primary {
+    background: #315c9b;
+    color: white;
+}
+
+.primary:hover {
+    background: #254a80;
+}
+
+.secondary {
+    background: #e7edf6;
+    color: #315c9b;
+}
+
+/* FEEDBACK */
+.feedback {
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 15px;
+}
+
+.good {
+    background: #eaf8ed;
+    border: 1px solid #86c992;
+}
+
+.bad {
+    background: #fff0f0;
+    border: 1px solid #e0a0a0;
+}
+
+/* PERTANYAAN */
+.question {
+    border: 1px solid #d5dfea;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.option {
+    display: block;
+    padding: 9px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f1f5fa;
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid #bdc9d7;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: Arial;
+    font-size: 15px;
+}
+
+/* HASIL */
+.score {
+    font-size: 38px;
+    font-weight: bold;
+    color: #315c9b;
+    text-align: center;
+}
+
+.result-box {
+    text-align: center;
+    padding: 25px;
+    background: #f5f8fc;
+    border-radius: 15px;
+}
+
+/* PROGRESS */
+.progress-container {
+    background: #e3e9f1;
+    border-radius: 20px;
+    height: 15px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #315c9b;
+    transition: .4s;
+}
+
+.hidden {
+    display: none;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 25px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .info-grid,
+    .drop-grid,
+    .case-container {
+        grid-template-columns: 1fr;
+    }
+
+    .drop-zone {
+        min-height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<span class="label">
+MEDIA INTERAKTIF TUTORIAL DARING
+</span>
+
+<h1>
+🔎 Detektif Masalah Pembelajaran
+</h1>
+
+<p>
+Analisis Kasus Rendahnya Motivasi Belajar
+Matematika Siswa Kelas IV SD
+</p>
+
+</div>
+
+
+<!-- IDENTITAS -->
+
+<div class="card">
+
+<h2>👤 Identitas Mahasiswa</h2>
+
+<label>
+Nama Mahasiswa
+</label>
+
+<input
+type="text"
+id="nama"
+placeholder="Masukkan nama Anda"
+>
+
+<br><br>
+
+<label>
+NIM
+</label>
+
+<input
+type="text"
+id="nim"
+placeholder="Masukkan NIM Anda"
+>
+
+</div>
+
+
+<!-- TUJUAN -->
+
+<div class="card">
+
+<h2>🎯 Tujuan Aktivitas</h2>
+
+<p>
+Setelah menyelesaikan aktivitas ini, mahasiswa diharapkan mampu:
+</p>
+
+<ul>
+<li>
+Mengidentifikasi masalah dalam proses pembelajaran.
+</li>
+
+<li>
+Mengidentifikasi masalah dalam hasil belajar.
+</li>
+
+<li>
+Membedakan karakteristik masalah proses pembelajaran
+dan masalah hasil belajar.
+</li>
+
+<li>
+Menganalisis hubungan antara proses pembelajaran
+dengan hasil belajar.
+</li>
+</ul>
+
+</div>
+
+
+<!-- PROGRESS -->
+
+<div class="card">
+
+<h2>📊 Progress Aktivitas</h2>
+
+<div class="progress-container">
+
+<div
+id="progressBar"
+class="progress-bar">
+</div>
+
+</div>
+
+<p id="progressText">
+Misi 1 dari 4
+</p>
+
+</div>
+
+
+<!-- KASUS -->
+
+<div class="card">
+
+<h2>📖 Kasus</h2>
+
+<p>
+
+Di kelas IV SD ditemukan adanya
+<strong>
+rendahnya motivasi siswa pada mata pelajaran
+Matematika.
+</strong>
+
+Berdasarkan hasil observasi ditemukan:
+
+</p>
+
+<ol>
+
+<li>
+Siswa sering tidak hadir atau bahkan tidak hadir
+tanpa keterangan.
+</li>
+
+<li>
+Siswa sulit fokus pada penjelasan guru dan mudah
+terganggu oleh lingkungan sekitar.
+</li>
+
+<li>
+Siswa jarang mengajukan pertanyaan.
+</li>
+
+<li>
+Nilai tes formatif dan sumatif rendah.
+</li>
+
+<li>
+Banyak siswa belum mencapai KKM.
+</li>
+
+<li>
+Hasil PR dan tugas tidak lengkap.
+</li>
+
+<li>
+Perbedaan hasil belajar antar siswa sangat besar.
+</li>
+
+</ol>
+
+</div>
+
+
+<!-- PETUNJUK -->
+
+<div class="card">
+
+<h2>📌 Petunjuk Aktivitas</h2>
+
+<p>
+Baca setiap kartu kasus. Kemudian kelompokkan
+ke dalam dua kategori:
+</p>
+
+<div class="info-grid">
+
+<div class="info-box process-info">
+
+<h3>
+🟦 Masalah Proses Pembelajaran
+</h3>
+
+<p>
+Masalah yang berkaitan dengan apa yang terjadi
+selama proses pembelajaran.
+</p>
+
+<ul>
+<li>Kehadiran</li>
+<li>Perhatian</li>
+<li>Partisipasi</li>
+<li>Interaksi</li>
+<li>Keterlibatan siswa</li>
+</ul>
+
+</div>
+
+
+<div class="info-box result-info">
+
+<h3>
+🟩 Masalah Hasil Belajar
+</h3>
+
+<p>
+Masalah yang berkaitan dengan capaian siswa
+setelah mengikuti pembelajaran.
+</p>
+
+<ul>
+<li>Nilai</li>
+<li>Ketuntasan</li>
+<li>Penguasaan kompetensi</li>
+<li>Hasil evaluasi</li>
+<li>Kesenjangan hasil</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MISI 1 -->
+
+<div class="card">
+
+<h2>
+🧩 MISI 1 — Kelompokkan Kasus
+</h2>
+
+<p>
+<strong>
+Seret kartu kasus ke kelompok yang tepat.
+</strong>
+</p>
+
+<div class="drop-grid">
+
+<div
+id="processZone"
+class="drop-zone"
+data-group="process"
+>
+
+<h3>
+🟦 MASALAH PROSES PEMBELAJARAN
+</h3>
+
+<p style="text-align:center">
+Letakkan kartu di sini
+</p>
+
+</div>
+
+
+<div
+id="resultZone"
+class="drop-zone"
+data-group="result"
+>
+
+<h3>
+🟩 MASALAH HASIL BELAJAR
+</h3>
+
+<p style="text-align:center">
+Letakkan kartu di sini
+</p>
+
+</div>
+
+</div>
+
+
+<h3>
+🃏 Kartu Kasus
+</h3>
+
+<div
+id="caseContainer"
+class="case-container">
+</div>
+
+
+<button
+class="primary"
+onclick="checkGrouping()">
+
+✓ Cek Pengelompokan
+
+</button>
+
+
+<button
+class="secondary"
+onclick="resetActivity()">
+
+↻ Ulangi
+
+</button>
+
+
+<div id="groupFeedback"></div>
+
+</div>
+
+
+<!-- MISI 2 -->
+
+<div
+id="reasonSection"
+class="card hidden">
+
+<h2>
+💭 MISI 2 — Jelaskan Alasan
+</h2>
+
+<p>
+Pilih alasan yang paling tepat untuk setiap
+pengelompokan kasus.
+</p>
+
+<div id="reasonQuestions"></div>
+
+<button
+class="primary"
+onclick="checkReasons()">
+
+✓ Periksa Jawaban
+
+</button>
+
+<div id="reasonFeedback"></div>
+
+</div>
+
+
+<!-- MISI 3 -->
+
+<div
+id="mainSection"
+class="card hidden">
+
+<h2>
+🧠 MISI 3 — Temukan Masalah Utama
+</h2>
+
+<div class="question">
+
+<p>
+
+<strong>
+Berdasarkan seluruh data observasi,
+kesimpulan yang paling tepat adalah...
+</strong>
+
+</p>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="mainProblem"
+value="A">
+
+A. Siswa tidak memiliki kemampuan matematika.
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="mainProblem"
+value="B">
+
+B. Rendahnya motivasi dan keterlibatan siswa
+dalam proses pembelajaran matematika berjalan
+bersamaan dengan masalah hasil belajar.
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="mainProblem"
+value="C">
+
+C. Guru tidak mampu mengajar matematika.
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="mainProblem"
+value="D">
+
+D. Materi matematika terlalu sulit bagi seluruh siswa.
+
+</label>
+
+</div>
+
+
+<button
+class="primary"
+onclick="checkMainProblem()">
+
+✓ Periksa Jawaban
+
+</button>
+
+<div id="mainFeedback"></div>
+
+</div>
+
+
+<!-- MISI 4 -->
+
+<div
+id="reflectionSection"
+class="card hidden">
+
+<h2>
+🔗 MISI 4 — Analisis dan Refleksi
+</h2>
+
+
+<p>
+
+<strong>
+1. Bagaimana masalah proses pembelajaran
+dapat berkaitan dengan masalah hasil belajar
+pada kasus tersebut?
+</strong>
+
+</p>
+
+<textarea
+id="relationship"
+placeholder="Tuliskan analisis Anda...">
+</textarea>
+
+
+<p>
+
+<strong>
+2. Data tambahan apa yang perlu dikumpulkan
+untuk mengetahui penyebab rendahnya motivasi
+belajar siswa?
+</strong>
+
+</p>
+
+<textarea
+id="reflection"
+placeholder="Tuliskan refleksi Anda...">
+</textarea>
+
+
+<button
+class="primary"
+onclick="finishActivity()">
+
+🏁 Selesaikan Aktivitas
+
+</button>
+
+
+<div id="finishFeedback"></div>
+
+</div>
+
+
+<!-- HASIL -->
+
+<div
+id="scoreSection"
+class="card hidden">
+
+<h2>
+🏆 Hasil Aktivitas
+</h2>
+
+<div class="result-box">
+
+<p>
+Nama:
+</p>
+
+<h3 id="studentName">
+-
+</h3>
+
+<p>
+NIM:
+</p>
+
+<h3 id="studentNim">
+-
+</h3>
+
+
+<div
+id="score"
+class="score">
+
+0 / 100
+
+</div>
+
+
+<p id="scoreDescription">
+</p>
+
+
+<hr>
+
+
+<p id="scoreDetail">
+</p>
+
+</div>
+
+
+<button
+class="secondary"
+onclick="window.print()">
+
+🖨️ Cetak Hasil
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+DATA KASUS
+========================================= */
+
+const cases = [
+
+{
+id:1,
+text:
+"Siswa sering tidak hadir atau bahkan tidak hadir tanpa keterangan.",
+group:"process"
+},
+
+{
+id:2,
+text:
+"Siswa sulit fokus pada penjelasan guru dan mudah terganggu oleh lingkungan sekitar.",
+group:"process"
+},
+
+{
+id:3,
+text:
+"Siswa jarang mengajukan pertanyaan.",
+group:"process"
+},
+
+{
+id:4,
+text:
+"Nilai tes formatif dan sumatif rendah.",
+group:"result"
+},
+
+{
+id:5,
+text:
+"Banyak siswa belum mencapai KKM.",
+group:"result"
+},
+
+{
+id:6,
+text:
+"Hasil PR dan tugas tidak lengkap.",
+group:"process"
+},
+
+{
+id:7,
+text:
+"Perbedaan hasil belajar antar siswa sangat besar.",
+group:"result"
+}
+
+];
+
+
+/* =========================================
+VARIABEL NILAI
+========================================= */
+
+let groupingScore = 0;
+
+let reasonScore = 0;
+
+let mainScore = 0;
+
+
+/* =========================================
+BUAT KARTU
+========================================= */
+
+function createCards(){
+
+const container =
+document.getElementById(
+"caseContainer"
+);
+
+container.innerHTML="";
+
+
+cases.forEach(item=>{
+
+const card =
+document.createElement("div");
+
+card.className="case-card";
+
+card.id=
+"case-"+item.id;
+
+card.draggable=true;
+
+
+card.innerHTML=
+
+"<div class='case-title'>"
++"🃏 Kasus "
++item.id
++"</div>"
++item.text;
+
+
+card.addEventListener(
+"dragstart",
+function(event){
+
+event.dataTransfer.setData(
+"text/plain",
+item.id
+);
+
+});
+
+
+/*
+Untuk HP:
+klik kartu kemudian pilih
+kategori
+*/
+
+card.addEventListener(
+"click",
+function(){
+
+const answer =
+prompt(
+"Kasus "
++item.id
++"\n\n"
++"Ketik P untuk Proses Pembelajaran\n"
++"Ketik H untuk Hasil Belajar"
+);
+
+
+if(!answer)return;
+
+
+let target=null;
+
+
+if(
+answer.toLowerCase()==="p"
+){
+
+target=
+document.getElementById(
+"processZone"
+);
+
+}
+
+
+if(
+answer.toLowerCase()==="h"
+){
+
+target=
+document.getElementById(
+"resultZone"
+);
+
+}
+
+
+if(target){
+
+target.appendChild(card);
+
+}
+
+});
+
+container.appendChild(card);
+
+});
+
+}
+
+
+/* =========================================
+DRAG DROP
+========================================= */
+
+document
+.querySelectorAll(".drop-zone")
+.forEach(zone=>{
+
+
+zone.addEventListener(
+"dragover",
+function(event){
+
+event.preventDefault();
+
+zone.classList.add(
+"dragover"
+);
+
+});
+
+
+zone.addEventListener(
+"dragleave",
+function(){
+
+zone.classList.remove(
+"dragover"
+);
+
+});
+
+
+zone.addEventListener(
+"drop",
+function(event){
+
+event.preventDefault();
+
+zone.classList.remove(
+"dragover"
+);
+
+
+const id =
+event.dataTransfer.getData(
+"text/plain"
+);
+
+
+const card =
+document.getElementById(
+"case-"+id
+);
+
+
+if(card){
+
+zone.appendChild(card);
+
+}
+
+});
+
+});
+
+
+/* =========================================
+CEK PENGELOMPOKAN
+========================================= */
+
+function checkGrouping(){
+
+groupingScore=0;
+
+
+cases.forEach(item=>{
+
+const card =
+document.getElementById(
+"case-"+item.id
+);
+
+
+if(!card)return;
+
+
+const parent =
+card.parentElement;
+
+
+if(
+parent.dataset.group ===
+item.group
+){
+
+groupingScore++;
+
+}
+
+});
+
+
+const feedback =
+document.getElementById(
+"groupFeedback"
+);
+
+
+if(groupingScore===7){
+
+feedback.className=
+"feedback good";
+
+feedback.innerHTML=
+
+"🎉 <strong>Sangat baik!</strong><br><br>"
++"Semua 7 kasus berhasil "
++"dikelompokkan dengan tepat.";
+
+}
+else{
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+
+"💡 Anda benar <strong>"
++groupingScore
++" dari 7 kasus.</strong><br><br>"
++"Periksa kembali apakah kasus "
++"tersebut menunjukkan "
++"proses pembelajaran atau "
++"hasil belajar.";
+
+}
+
+
+if(groupingScore>=5){
+
+createReasonQuestions();
+
+updateProgress(50);
+
+}
+
+}
+
+
+/* =========================================
+DATA ALASAN
+========================================= */
+
+const reasonData={
+
+1:[
+"Kehadiran merupakan bagian dari keterlibatan siswa dalam proses belajar.",
+"Nilai tes menunjukkan hasil belajar.",
+"KKM menunjukkan hasil belajar."
+],
+
+2:[
+"Fokus dan perhatian siswa terjadi selama proses pembelajaran.",
+"Nilai menunjukkan hasil belajar.",
+"Ketuntasan menunjukkan hasil belajar."
+],
+
+3:[
+"Mengajukan pertanyaan merupakan bentuk partisipasi dan interaksi dalam pembelajaran.",
+"Nilai tes merupakan hasil belajar.",
+"Perbedaan nilai merupakan hasil belajar."
+],
+
+4:[
+"Nilai tes menunjukkan capaian belajar siswa.",
+"Kehadiran menunjukkan proses pembelajaran.",
+"Pertanyaan menunjukkan partisipasi."
+],
+
+5:[
+"Ketuntasan menunjukkan capaian belajar terhadap standar.",
+"Perhatian siswa menunjukkan proses.",
+"Kehadiran siswa menunjukkan proses."
+],
+
+6:[
+"Penyelesaian tugas berkaitan dengan keterlibatan siswa dalam aktivitas belajar.",
+"Nilai tes menunjukkan capaian evaluasi.",
+"KKM menunjukkan ketuntasan."
+],
+
+7:[
+"Perbedaan hasil belajar menunjukkan perbedaan capaian antar siswa.",
+"Kehadiran menunjukkan proses pembelajaran.",
+"Perhatian menunjukkan proses pembelajaran."
+]
+
+};
+
+
+/* =========================================
+BUAT PERTANYAAN
+========================================= */
+
+function createReasonQuestions(){
+
+const container =
+document.getElementById(
+"reasonQuestions"
+);
+
+container.innerHTML="";
+
+
+cases.forEach(item=>{
+
+const div =
+document.createElement("div");
+
+div.className="question";
+
+
+let html=
+
+"<strong>Kasus "
++item.id
++"</strong>"
++"<p>"
++item.text
++"</p>";
+
+
+reasonData[item.id]
+.forEach(
+function(reason,index){
+
+html+=
+
+"<label class='option'>"
+
++"<input "
++"type='radio' "
++"name='reason-"
++item.id
++"' "
++"value='"
++index
++"'> "
+
++String.fromCharCode(
+65+index
+)
+
++". "
++reason
+
++"</label>";
+
+});
+
+
+div.innerHTML=html;
+
+container.appendChild(div);
+
+});
+
+
+document
+.getElementById(
+"reasonSection"
+)
+.classList.remove(
+"hidden"
+);
+
+}
+
+
+/* =========================================
+CEK ALASAN
+========================================= */
+
+function checkReasons(){
+
+reasonScore=0;
+
+
+cases.forEach(item=>{
+
+const answer =
+document.querySelector(
+"input[name='reason-"
++item.id
++"']:checked"
+);
+
+
+if(
+answer &&
+answer.value==="0"
+){
+
+reasonScore++;
+
+}
+
+});
+
+
+const feedback =
+document.getElementById(
+"reasonFeedback"
+);
+
+
+if(reasonScore>=6){
+
+feedback.className=
+"feedback good";
+
+feedback.innerHTML=
+
+"✅ <strong>Sangat baik!</strong><br>"
++"Skor analisis alasan Anda "
++reasonScore
++"/7.";
+
+}
+else{
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+
+"Skor analisis alasan "
++reasonScore
++"/7.<br>"
++"Periksa kembali karakteristik "
++"masalah proses dan hasil belajar.";
+
+}
+
+
+if(reasonScore>=5){
+
+document
+.getElementById(
+"mainSection"
+)
+.classList.remove(
+"hidden"
+);
+
+updateProgress(70);
+
+}
+
+}
+
+
+/* =========================================
+MASALAH UTAMA
+========================================= */
+
+function checkMainProblem(){
+
+const answer =
+document.querySelector(
+"input[name='mainProblem']:checked"
+);
+
+
+const feedback =
+document.getElementById(
+"mainFeedback"
+);
+
+
+if(
+answer &&
+answer.value==="B"
+){
+
+mainScore=1;
+
+
+feedback.className=
+"feedback good";
+
+feedback.innerHTML=
+
+"✅ <strong>Jawaban tepat!</strong><br><br>"
++"Data menunjukkan adanya masalah "
++"dalam keterlibatan siswa pada "
++"proses pembelajaran yang "
++"berkaitan dengan masalah "
++"hasil belajar.";
+
+}
+else{
+
+mainScore=0;
+
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+
+"❌ Belum tepat.<br><br>"
++"Gunakan seluruh bukti observasi "
++"sebelum menarik kesimpulan.";
+
+}
+
+
+document
+.getElementById(
+"reflectionSection"
+)
+.classList.remove(
+"hidden"
+);
+
+updateProgress(85);
+
+}
+
+
+/* =========================================
+SELESAIKAN AKTIVITAS
+========================================= */
+
+function finishActivity(){
+
+const relationship =
+document
+.getElementById(
+"relationship"
+)
+.value
+.trim();
+
+
+const reflection =
+document
+.getElementById(
+"reflection"
+)
+.value
+.trim();
+
+
+const nama =
+document
+.getElementById(
+"nama"
+)
+.value
+.trim();
+
+
+const nim =
+document
+.getElementById(
+"nim"
+)
+.value
+.trim();
+
+
+const feedback =
+document.getElementById(
+"finishFeedback"
+);
+
+
+if(!nama){
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+"⚠️ Silakan isi nama mahasiswa.";
+
+return;
+
+}
+
+
+if(!nim){
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+"⚠️ Silakan isi NIM.";
+
+return;
+
+}
+
+
+if(
+!relationship ||
+!reflection
+){
+
+feedback.className=
+"feedback bad";
+
+feedback.innerHTML=
+"⚠️ Lengkapi kedua jawaban refleksi.";
+
+return;
+
+}
+
+
+/* =================================
+HITUNG NILAI
+================================= */
+
+const pointGrouping =
+(groupingScore/7)*50;
+
+
+const pointReason =
+(reasonScore/7)*30;
+
+
+const pointMain =
+mainScore*20;
+
+
+const total =
+Math.round(
+pointGrouping+
+pointReason+
+pointMain
+);
+
+
+/* =================================
+TAMPILKAN HASIL
+================================= */
+
+document
+.getElementById(
+"scoreSection"
+)
+.classList
+.remove(
+"hidden"
+);
+
+
+document
+.getElementById(
+"studentName"
+)
+.textContent=
+nama;
+
+
+document
+.getElementById(
+"studentNim"
+)
+.textContent=
+nim;
+
+
+document
+.getElementById(
+"score"
+)
+.textContent=
+total
++" / 100";
+
+
+let description="";
+
+
+if(total>=90){
+
+description=
+"🏆 Sangat Baik — Anda mampu menganalisis kasus dengan sangat baik.";
+
+}
+else if(total>=80){
+
+description=
+"👏 Baik — Anda sudah mampu membedakan proses dan hasil belajar.";
+
+}
+else if(total>=70){
+
+description=
+"👍 Cukup — Anda perlu memperdalam analisis karakteristik masalah.";
+
+}
+else{
+
+description=
+"💡 Perlu Bimbingan — pelajari kembali perbedaan proses pembelajaran dan hasil belajar.";
+
+}
+
+
+document
+.getElementById(
+"scoreDescription"
+)
+.textContent=
+description;
+
+
+document
+.getElementById(
+"scoreDetail"
+)
+.innerHTML=
+
+"Pengelompokan kasus: "
++groupingScore
++"/7"
++"<br>"
++"Analisis alasan: "
++reasonScore
++"/7"
++"<br>"
++"Identifikasi masalah utama: "
++(mainScore
+?"Benar"
+:"Belum tepat");
+
+
+feedback.className=
+"feedback good";
+
+feedback.innerHTML=
+"🎉 <strong>Aktivitas selesai!</strong> "
++"Hasil analisis Anda telah dihitung.";
+
+
+updateProgress(100);
+
+}
+
+
+/* =========================================
+PROGRESS
+========================================= */
+
+function updateProgress(value){
+
+document
+.getElementById(
+"progressBar"
+)
+.style.width=
+value+"%";
+
+
+let mission="";
+
+
+if(value<50){
+
+mission=
+"Misi 1 dari 4";
+
+}
+else if(value<70){
+
+mission=
+"Misi 2 dari 4";
+
+}
+else if(value<85){
+
+mission=
+"Misi 3 dari 4";
+
+}
+else if(value<100){
+
+mission=
+"Misi 4 dari 4";
+
+}
+else{
+
+mission=
+"Semua misi selesai 🎉";
+
+}
+
+
+document
+.getElementById(
+"progressText"
+)
+.textContent=
+mission;
+
+}
+
+
+/* =========================================
+RESET
+========================================= */
+
+function resetActivity(){
+
+location.reload();
+
+}
+
+
+/* =========================================
+MULAI
+========================================= */
+
+createCards();
+
+</script>
+
+</body>
+</html>
+```
